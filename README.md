@@ -1,3 +1,7 @@
+<details>
+<summary><strong>Click to expand directory tree</strong></summary>
+
+```text
 .
 ├── .github
 │   └── modernize
