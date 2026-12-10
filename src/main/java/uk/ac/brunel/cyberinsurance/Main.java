@@ -47,7 +47,6 @@ public class Main {
         System.out.println("Average number of incidents per year: " + averageIncidents);
         System.out.println("Probability of at least one incident in a year: " + String.format("%.2f", probabilityOfAtLeastOneIncident));
         System.out.println("Simulated for " + trials + " years.");
-        System.out.println("Simulated Probability of >=1 Incidents: " + String.format("%.2f", probabilityOfAtLeastOneIncident));
         System.out.println("Organisation Size - Small");
         System.out.println("Simulated Average annual loss £ " + String.format("%.2f",averageAnnualLoss ) );
     } 
