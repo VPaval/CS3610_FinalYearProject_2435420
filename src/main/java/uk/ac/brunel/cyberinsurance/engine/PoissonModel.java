@@ -2,8 +2,8 @@ package uk.ac.brunel.cyberinsurance.engine;
 
 
 import org.apache.commons.rng.UniformRandomProvider;
-import org.apache.commons.rng.simple.RandomSource;
 import org.apache.commons.rng.sampling.distribution.PoissonSampler;
+import org.apache.commons.rng.simple.RandomSource;
 public class PoissonModel {
 
     private final PoissonSampler sampler;
