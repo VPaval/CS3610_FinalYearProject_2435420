@@ -1,16 +1,20 @@
 package uk.ac.brunel.cyberinsurance.engine;
-public class CalibrationData {
-    //  DSIT 2025/26 Prevalence Rates via Table 28
-    public static final double MICRO_PREVALENCE = 0.0134;  // 1.34%
-    public static final double SMALL_PREVALENCE = 0.0168;  // 1.68%
-    public static final double MEDIUM_PREVALENCE = 0.0311; // 3.11%
+public record  CalibrationData (
+    String sizeBand,
+    double prevalence, //probability of at least one breach 
+    double zeroInflationProbability, // probability of a £0 loss
+    double lognormalMu, //mean of log transformed typical losses
+    double lognormalSigma, // standard deviation of long transformed typical losses 
+    double paretoThreshold, // threshold where tail begins 
+    double paretoShape, //shape parameters 
+    double policyLimit // policy limit - maximum per occurence payout
+) {
 
-    // DSIT 2025/26 Severity Rates via Table 47, Micro+Small & with outcome.
-    public static final double SEVERITY_MEAN_LOG = 6.3279; // ln(560)
-    public static final double SEVERITY_SD_LOG = 2.25; // Derived from P90
-
-    // using lambda = -ln(1 - p) which converts prevalence (p) to Poisson rate (lambda)
-    public static double getLambda(double prevalence) {
-        return -Math.log(1 - prevalence);
+public CalibrationData {
+    if (prevalence <= 0 || prevalence >= 1) throw IllegalArgumentException("Prevalence between 0 and 1");
+    if (zeroInflationProbability < 0 || zeroInflationProbability >= 1) throw IllegalArgumentException("zero inflation probability must be between 0 and 1");
+    if (paretoThreshold <= 0) throw new IllegalArgumentException("Pareto threshold must be positive");
+    if (paretoShape <= 0) throw new IllegalArgumentException("pareto shape must be positive");
+    if (policyLimit <= paretoThreshold) throw new IllegalArgumentException("Policy limit greater then pareto threshold");
     }
 }
